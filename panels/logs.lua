@@ -193,17 +193,8 @@ function pml.panels.usage:SavePetUsage(owner, petIndex)
   local maxHealth = C_PetBattles.GetMaxHealth(owner, petIndex)
   local power = C_PetBattles.GetPower(owner, petIndex)
   local speed = C_PetBattles.GetSpeed(owner, petIndex)
-  local quality = C_PetBattles.GetBreedQuality(owner, petIndex) + 1
-  local flying = false
-
-  if petType == 3 and (C_PetBattles.GetHealth(owner, petIndex) / maxHealth) > 0.5 then
-    flying = true
-  end
-
-  local breed = B:CalculateBreedId(speciesID, quality, maxHealth, power, speed, flying)
-  local breedID = B:RetrieveBreedName(breed)
-
-  if speciesID and speciesName and petType and maxHealth and power and speed and breedID then
+  if speciesID and speciesName and petType and maxHealth and power and speed then
+    local breedID = B:GetBattleBreed(owner, petIndex, speciesID, petType, maxHealth, power, speed)
     if not PetUsage[speciesID] then
       PetUsage[speciesID] = {}
     end
@@ -264,7 +255,7 @@ end
 function pml.panels.usage:UpdatePetUsage(removedLog)
   for _, pet in ipairs(removedLog.pets) do
     local speciesID = pet.speciesID
-    local breedID = pet.breed
+    local breedID = pet.breedID or pet.breed
 
     local speciesUsage = PetUsage[speciesID]
     if speciesUsage and speciesUsage[breedID] then

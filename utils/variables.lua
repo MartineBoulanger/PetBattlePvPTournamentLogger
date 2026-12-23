@@ -5,7 +5,6 @@ _G[addonName] = pml
 -------------------------------------------------------------
 -- LOAD GLOBAL TABLES
 -------------------------------------------------------------
-PBPTL_Arrays = PBPTL_Arrays or {}
 BattleLogs = BattleLogs or {}
 PetUsage = PetUsage or {}
 PMLDB = PMLDB or {}
@@ -16,10 +15,10 @@ PMLDB = PMLDB or {}
 pml.frame = CreateFrame("Frame", "PetMastersLeagueLogsFrame", UIParent, "BasicFrameTemplateWithInset")
 
 -------------------------------------------------------------
--- BASIC METADATA
+-- BASIC METADATA - keep version up to date
 -------------------------------------------------------------
 pml.name = addonName
-pml.tocVersion = "3.2.0"
+pml.tocVersion = "3.3.0"
 
 -------------------------------------------------------------
 -- SAVED VARIABLES
@@ -45,7 +44,6 @@ pml.vars = {
 -------------------------------------------------------------
 pml.defaults = pml.defaults or {}
 local d = pml.defaults
-d.IS_PTR = select(4, _G.GetBuildInfo()) ~= C_AddOns.GetAddOnMetadata(addonName, "Interface")
 d.MAX_LOGS = 10
 d.IS_PVP = false
 d.FRAME_WIDTH = 600
@@ -97,7 +95,18 @@ d.PET_TYPES = {
   [9] = "Aquatic",
   [10] = "Mechanical"
 }
-
+d.BREED_NAMES = {
+  [3] = "B/B",
+  [4] = "P/P",
+  [5] = "S/S",
+  [6] = "H/H",
+  [7] = "H/P",
+  [8] = "P/S",
+  [9] = "H/S",
+  [10] = "P/B",
+  [11] = "S/B",
+  [12] = "H/B"
+}
 -------------------------------------------------------------
 -- ENSURE TEMPLATES EXISTS
 -------------------------------------------------------------

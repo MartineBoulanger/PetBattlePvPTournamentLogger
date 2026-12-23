@@ -3,6 +3,8 @@
 World of Warcraft addon for the Pet Masters League tournaments.
 Can also be used for personal statistics.
 
+Install and enable **BattlePetBreedID** to record pet breeds. If it is unavailable or cannot identify a breed, PML Logs still records pet usage and shows `???` for the breed.
+
 The Pet Masters League is a community from the game World of Warcraft, we keep ourselves busy with PvP pet battling in the game. Our community loves everything pet battling, and battle pets related in the game, so we are organizing tournament seasons. These tournaments are just like MDI or AWC, they are not small, they are big, and we have our own system in how the matches go, and do live stream our region finals, and our world final.
 
 If you want more information about the tournaments, and our community you can check us out on our website:

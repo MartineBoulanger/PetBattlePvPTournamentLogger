@@ -1,5 +1,5 @@
 ## Interface: 120105,120107,50504
-## version: 3.2.2
+## version: 3.3.0
 ## Title: PetMastersLeagueLogs
 ## Author: FwenTheHunter
 ## Notes: Addon made for the Pet Masters League tournaments, it saves your pvp pet battles and keeps track of pet usage as well, copy the battle logs and the pet usage summary after your PvP match is done, and send this data to the PML staff on Discord, or use it in our battle logs analyzer on our website.
@@ -19,7 +19,7 @@
 ## Category-zhCN: 宠物对战
 ## Category-zhTW: 寵物對戰
 ## SavedVariables: PMLDB, BattleLogs, PetUsage
-## OptionalDeps: LibStub, LibDataBroker-1.1, LibDBIcon-1.0
+## OptionalDeps: LibStub, LibDataBroker-1.1, LibDBIcon-1.0, BattlePetBreedID
 
 # -------------------------------------------------------------
 # LOAD LIBRARIES FIRST
@@ -44,9 +44,8 @@ templates\slider.lua
 templates\dropdown.lua
 
 # -------------------------------------------------------------
-# PET DATA + PET BREED FUNCTIONS
+# BATTLEPETBREEDID INTEGRATION
 # -------------------------------------------------------------
-data\petdata.lua
 data\breeds.lua
 
 # -------------------------------------------------------------
